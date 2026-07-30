@@ -35,7 +35,7 @@ export default function HomePage() {
         <div className="flex-1 flex justify-center md:justify-end">
           <div className="relative w-[280px] h-[320px] sm:w-[320px] sm:h-[360px] rounded-xl overflow-hidden bg-slate-900 border border-slate-800">
             <Image
-              src="/unsplash.png"
+              src="/"
               alt="Isfandiyor - Hero image"
               fill
               priority

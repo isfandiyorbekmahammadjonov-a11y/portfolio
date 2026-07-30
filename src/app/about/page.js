@@ -18,7 +18,7 @@ export default function AboutPage() {
           <div className="flex-1 flex justify-start">
             <div className="relative w-[280px] h-[320px] sm:w-[320px] sm:h-[360px] rounded-xl overflow-hidden bg-slate-900 border border-slate-800">
               <Image
-                src="/unsplash.png"
+                src="/"
                 alt="Isfandiyor - About image"
                 fill
                 className="object-cover"
