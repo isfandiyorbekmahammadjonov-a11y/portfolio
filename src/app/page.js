@@ -3,44 +3,67 @@ import Link from "next/link";
 
 export default function HomePage() {
   return (
-    <div className="container mx-auto px-4 py-12 md:py-20">
-      <section className="flex flex-col-reverse md:flex-row items-center justify-between gap-12">
-        <div className="flex-1 space-y-6">
-          <div className="inline-block px-3 py-1 rounded-md bg-slate-800 border border-slate-700 text-slate-300 text-xs font-mono">
-            Frontend Software Developer
+    <div className="container mx-auto px-6 py-16 md:py-28 overflow-hidden">
+      <section className="flex flex-col-reverse md:flex-row items-center justify-between gap-12 lg:gap-16">
+        {/* Chap taraf: Matnlar va Animatsiyalar */}
+        <div className="flex-1 space-y-8 text-center md:text-left">
+          {/* Badge (Soni kattalashtirildi + Animatsiya) */}
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/80 border border-slate-700/60 text-slate-300 text-sm md:text-base font-mono shadow-md backdrop-blur-sm animate-pulse">
+            <span className="w-2.5 h-2.5 rounded-full bg-purple-500 animate-ping"></span>
+            <span>Frontend Software Developer</span>
           </div>
 
-          <h1 className="text-4xl md:text-5xl font-bold font-heading text-slate-100 leading-tight">
+          {/* Asosiy Sarlavha (Kattalashtirildi va Gradient berildi) */}
+          <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight text-white leading-none">
             Salom, Men <br />
-            <span className="text-slate-300">Isfandiyor</span>
+            <span className="bg-gradient-to-r from-purple-400 via-indigo-300 to-purple-600 bg-clip-text text-transparent">
+              Isfandiyor
+            </span>
           </h1>
 
-          <p className="text-slate-400 text-base leading-relaxed max-w-lg">
-            Zamonaviy va qulay veb-ilovalarni yarataman. React, Next.js hamda
-            JavaScript texnologiyalari yordamida sifatli platformalar va
-            servislar ishlab chiqaman.
+          {/* Tavsif (Matn o'lchami va masofasi oshirildi) */}
+          <p className="text-slate-300 text-lg sm:text-xl md:text-2xl leading-relaxed max-w-2xl font-light">
+            Zamonaviy va qulay veb-ilovalarni yarataman.{" "}
+            <strong className="text-white font-medium">React, Next.js</strong>{" "}
+            hamda <strong className="text-white font-medium">JavaScript</strong>{" "}
+            texnologiyalari yordamida sifatli platformalar va servislar ishlab
+            chiqaman.
           </p>
 
-          <div>
+          {/* Tugmalar (CTA + Hover Animatsiyalar) */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-2">
             <Link
-              href="/about"
-              className="inline-block px-6 py-3 bg-slate-100 hover:bg-white text-slate-900 font-medium rounded-lg transition duration-200"
+              href="projects"
+              className="px-8 py-4 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-2xl transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg hover:shadow-purple-500/30 text-center text-lg"
             >
-              Learn More
+              Loyihalarim
+            </Link>
+
+            <Link
+              href="contact"
+              className="px-8 py-4 bg-slate-800/80 hover:bg-slate-700 text-slate-100 border border-slate-700/80 font-semibold rounded-2xl transition-all duration-300 transform hover:-translate-y-1 text-center text-lg backdrop-blur-sm"
+            >
+              Bog'lanish
             </Link>
           </div>
         </div>
 
-        {/* O'ng taraf: Hero Rasm */}
+        {/* O'ng taraf: Hero Rasm + Animatsiyali Glow Harakatlari */}
         <div className="flex-1 flex justify-center md:justify-end">
-          <div className="relative w-[280px] h-[320px] sm:w-[320px] sm:h-[360px] rounded-xl overflow-hidden bg-slate-900 border border-slate-800">
-            <Image
-              src="/"
-              alt="Isfandiyor - Hero image"
-              fill
-              priority
-              className="object-cover"
-            />
+          <div className="relative group">
+            {/* Orqa fondagi harakatlanuvchi yog'du (Glow Animation Effect) */}
+            <div className="absolute -inset-1 bg-gradient-to-r from-purple-600 to-indigo-600 rounded-3xl blur-2xl opacity-40 group-hover:opacity-80 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
+
+            {/* Rasm konteyneri */}
+            <div className="relative w-[280px] h-[340px] sm:w-[360px] sm:h-[440px] rounded-3xl overflow-hidden bg-slate-900 border-2 border-slate-700/50 shadow-2xl transition-transform duration-500 group-hover:scale-[1.02]">
+              <Image
+                src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cGVyc29ufGVufDB8fDB8fHww"
+                alt="Isfandiyor"
+                fill
+                priority
+                className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+              />
+            </div>
           </div>
         </div>
       </section>
